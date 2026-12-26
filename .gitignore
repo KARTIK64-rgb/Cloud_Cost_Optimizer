@@ -1,0 +1,19 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Generated at runtime (curated examples live in samples/)
+data/
+optimizer.log
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

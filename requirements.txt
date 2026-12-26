@@ -1,0 +1,5 @@
+huggingface_hub>=0.30
+openai>=1.40
+jsonschema>=4.20
+python-dotenv>=1.0
+rich>=13.7
