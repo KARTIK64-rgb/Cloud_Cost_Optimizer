@@ -1,0 +1,20 @@
+{
+  "name": "Online Learning Platform",
+  "budget_inr_per_month": 120000,
+  "description": "An online learning platform serving approximately 25,000 students per month, featuring video courses, progress tracking, and secure student records. The platform emphasizes high availability during peak periods and cost efficiency.",
+  "tech_stack": {
+    "frontend": "next.js",
+    "backend": "fastapi",
+    "database": "postgresql",
+    "cache": "redis",
+    "storage": "object storage",
+    "cdn": "cdn",
+    "hosting": "google cloud"
+  },
+  "non_functional_requirements": [
+    "high availability",
+    "security",
+    "cost efficiency"
+  ],
+  "expected_monthly_users": 25000
+}

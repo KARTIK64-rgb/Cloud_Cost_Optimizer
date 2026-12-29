@@ -1,0 +1,237 @@
+{
+  "project_name": "Food Delivery App",
+  "generated_at": "2026-12-17T14:56:48+00:00",
+  "llm_model": "gpt-4.1",
+  "analysis": {
+    "billing_months": [
+      "2026-11"
+    ],
+    "total_monthly_cost": 33380,
+    "budget": 50000,
+    "budget_variance": -16620,
+    "budget_utilization_pct": 66.76,
+    "service_costs": {
+      "RDS": 10800,
+      "EC2": 9700,
+      "CloudFront": 4800,
+      "S3": 2170,
+      "VPC": 2100,
+      "CloudWatch": 1640,
+      "Elastic Load Balancing": 1200,
+      "EBS": 400,
+      "Lambda": 380,
+      "Route 53": 110,
+      "SNS": 80
+    },
+    "category_costs": {
+      "database": 10800,
+      "compute": 9700,
+      "networking": 8210,
+      "storage": 2570,
+      "monitoring": 1640,
+      "other": 460
+    },
+    "high_cost_services": {
+      "RDS": 10800,
+      "EC2": 9700
+    },
+    "is_over_budget": false
+  },
+  "recommendations": [
+    {
+      "title": "Switch RDS to Cloud SQL Committed Use Discounts",
+      "service": "RDS",
+      "current_cost": 10800,
+      "potential_savings": 4000,
+      "recommendation_type": "reserved_instances",
+      "description": "Move the PostgreSQL database to GCP Cloud SQL and purchase a 1-year Committed Use Discount, which can save up to 40% compared to AWS on-demand pricing for similar workloads.",
+      "implementation_effort": "high",
+      "risk_level": "medium",
+      "steps": [
+        "Evaluate Cloud SQL compatibility with your application",
+        "Export PostgreSQL data from AWS RDS",
+        "Migrate data to GCP Cloud SQL instance",
+        "Purchase 1-year Committed Use Discount for Cloud SQL",
+        "Update application connection strings"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Migrate EC2 API Server to Azure B-Series with Autoscaling",
+      "service": "EC2",
+      "current_cost": 9700,
+      "potential_savings": 3500,
+      "recommendation_type": "autoscaling",
+      "description": "Move the Node.js backend to Azure B2s VMs with autoscaling, which are burstable and cost-effective for variable workloads, reducing compute costs by up to 35%.",
+      "implementation_effort": "high",
+      "risk_level": "medium",
+      "steps": [
+        "Containerize the Node.js backend",
+        "Deploy to Azure Virtual Machine Scale Sets with B2s instances",
+        "Configure autoscaling policies for traffic patterns",
+        "Test performance and failover",
+        "Decommission AWS EC2 instances"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure"
+      ]
+    },
+    {
+      "title": "Move S3 Image Storage to Open Source MinIO on Reserved EC2",
+      "service": "S3",
+      "current_cost": 2170,
+      "potential_savings": 1200,
+      "recommendation_type": "open_source",
+      "description": "Replace S3 with MinIO running on a reserved EC2 instance, reducing storage and request costs by using open-source software and reserved compute.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Provision a reserved EC2 instance for MinIO",
+        "Install and configure MinIO for object storage",
+        "Migrate images from S3 to MinIO",
+        "Update application to use MinIO endpoints",
+        "Monitor storage and performance"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Open Source"
+      ]
+    },
+    {
+      "title": "Enable CloudFront Origin Shield and Aggressive Caching",
+      "service": "CloudFront",
+      "current_cost": 4800,
+      "potential_savings": 1000,
+      "recommendation_type": "caching",
+      "description": "Enable Origin Shield and set longer TTLs for static images to reduce origin fetches and data transfer, lowering CloudFront and S3 costs by up to 20%.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Enable Origin Shield in CloudFront distribution",
+        "Increase default and minimum TTLs for static content",
+        "Purge outdated cache objects",
+        "Monitor cache hit ratio",
+        "Adjust TTLs based on analytics"
+      ],
+      "cloud_providers": [
+        "AWS"
+      ]
+    },
+    {
+      "title": "Switch CloudWatch Logs to Open Source ELK Stack",
+      "service": "CloudWatch",
+      "current_cost": 1640,
+      "potential_savings": 900,
+      "recommendation_type": "open_source",
+      "description": "Replace CloudWatch Logs with a self-hosted ELK (Elasticsearch, Logstash, Kibana) stack on a reserved VM, eliminating ingestion and retention charges.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Provision a reserved VM for ELK stack",
+        "Install and configure Elasticsearch, Logstash, Kibana",
+        "Update application log shipping to Logstash",
+        "Test log ingestion and dashboards",
+        "Decommission CloudWatch log groups"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Open Source"
+      ]
+    },
+    {
+      "title": "Move VPC Data Transfer to Cloudflare CDN",
+      "service": "VPC",
+      "current_cost": 2100,
+      "potential_savings": 800,
+      "recommendation_type": "alternative_provider",
+      "description": "Route outbound image and static content traffic through Cloudflare CDN, which offers generous free and low-cost egress, reducing VPC data transfer charges.",
+      "implementation_effort": "medium",
+      "risk_level": "low",
+      "steps": [
+        "Create Cloudflare account and configure CDN",
+        "Update DNS to point to Cloudflare",
+        "Configure caching rules for static content",
+        "Monitor egress and cache hit rates",
+        "Reduce AWS VPC direct egress"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Cloudflare"
+      ]
+    },
+    {
+      "title": "Switch RDS Storage to General Purpose Magnetic",
+      "service": "RDS",
+      "current_cost": 10800,
+      "potential_savings": 500,
+      "recommendation_type": "cost_effective_storage",
+      "description": "Downgrade RDS storage from General Purpose SSD to Magnetic, which is sufficient for moderate IOPS and can save up to 30% on storage costs for non-latency-critical workloads.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Snapshot current RDS instance",
+        "Modify storage type to Magnetic",
+        "Monitor performance and IOPS",
+        "Rollback if latency increases",
+        "Delete old snapshots"
+      ],
+      "cloud_providers": [
+        "AWS"
+      ]
+    },
+    {
+      "title": "Consolidate EC2 Worker to Lambda Functions",
+      "service": "EC2",
+      "current_cost": 9700,
+      "potential_savings": 400,
+      "recommendation_type": "serverless",
+      "description": "Move background job processing from a dedicated EC2 worker to AWS Lambda, which is more cost-effective for intermittent workloads and scales automatically.",
+      "implementation_effort": "medium",
+      "risk_level": "low",
+      "steps": [
+        "Refactor background jobs into Lambda functions",
+        "Set up event triggers for job execution",
+        "Test job execution and error handling",
+        "Monitor Lambda usage and costs",
+        "Terminate EC2 worker instance"
+      ],
+      "cloud_providers": [
+        "AWS"
+      ]
+    },
+    {
+      "title": "Switch CloudWatch Custom Metrics to Prometheus",
+      "service": "CloudWatch",
+      "current_cost": 1640,
+      "potential_savings": 200,
+      "recommendation_type": "open_source",
+      "description": "Replace CloudWatch custom metrics with Prometheus and Grafana for monitoring, eliminating per-metric charges and gaining more flexible dashboards.",
+      "implementation_effort": "medium",
+      "risk_level": "low",
+      "steps": [
+        "Deploy Prometheus and Grafana on a VM",
+        "Instrument application for Prometheus metrics",
+        "Configure Grafana dashboards and alerts",
+        "Test monitoring and alerting",
+        "Decommission CloudWatch custom metrics"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Open Source"
+      ]
+    }
+  ],
+  "summary": {
+    "total_potential_savings": 12500,
+    "savings_percentage": 37.45,
+    "recommendations_count": 9,
+    "high_impact_recommendations": 2,
+    "estimated_achievable_savings": 11400,
+    "projected_monthly_cost": 21980,
+    "projected_within_budget": true
+  }
+}

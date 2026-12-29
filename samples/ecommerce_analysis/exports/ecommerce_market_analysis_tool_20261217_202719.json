@@ -1,0 +1,242 @@
+{
+  "project_name": "Ecommerce Market Analysis Tool",
+  "generated_at": "2026-12-17T14:57:19+00:00",
+  "llm_model": "gpt-4.1",
+  "analysis": {
+    "billing_months": [
+      "2026-11"
+    ],
+    "total_monthly_cost": 3226,
+    "budget": 3000,
+    "budget_variance": 226,
+    "budget_utilization_pct": 107.53,
+    "service_costs": {
+      "EC2": 2200,
+      "DocumentDB": 650,
+      "EBS": 112,
+      "CloudFront": 108,
+      "Elastic Load Balancing": 52,
+      "Route 53": 40,
+      "CloudWatch": 38,
+      "S3": 13,
+      "Lambda": 10,
+      "SNS": 3
+    },
+    "category_costs": {
+      "compute": 2210,
+      "database": 650,
+      "networking": 200,
+      "storage": 125,
+      "monitoring": 38,
+      "other": 3
+    },
+    "high_cost_services": {
+      "EC2": 2200
+    },
+    "is_over_budget": true
+  },
+  "recommendations": [
+    {
+      "title": "Migrate React Frontend to S3 + CloudFront Static Hosting",
+      "service": "EC2",
+      "current_cost": 2200,
+      "potential_savings": 1000,
+      "recommendation_type": "architecture",
+      "description": "Host the React frontend as static files on S3 with CloudFront instead of a dedicated EC2 instance. This eliminates the need for a full-time server and reduces operational overhead.",
+      "implementation_effort": "medium",
+      "risk_level": "low",
+      "steps": [
+        "Build the React app for production output",
+        "Upload static files to an S3 bucket configured for static website hosting",
+        "Update CloudFront distribution to serve content from the S3 bucket",
+        "Update DNS records to point to the CloudFront distribution",
+        "Terminate the EC2 instance used for frontend hosting"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Switch Backend Node.js Server to AWS Lambda (Serverless)",
+      "service": "EC2",
+      "current_cost": 2200,
+      "potential_savings": 800,
+      "recommendation_type": "serverless",
+      "description": "Migrate the Node.js backend API from EC2 to AWS Lambda with API Gateway. This removes the need for a persistent server and charges only for actual usage.",
+      "implementation_effort": "high",
+      "risk_level": "medium",
+      "steps": [
+        "Refactor backend code into Lambda-compatible functions",
+        "Set up API Gateway to route requests to Lambda",
+        "Test and validate API endpoints",
+        "Update DNS and load balancer configuration",
+        "Terminate backend EC2 instance"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Replace DocumentDB with Self-Managed MongoDB on EC2 or Use MongoDB Atlas Free Tier",
+      "service": "DocumentDB",
+      "current_cost": 650,
+      "potential_savings": 400,
+      "recommendation_type": "open_source",
+      "description": "Switch from AWS DocumentDB to a self-managed MongoDB Community Edition on a small EC2 instance or use MongoDB Atlas free/shared tier. This avoids managed service premiums but increases operational responsibility.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Provision a t3.micro or t3.small EC2 instance",
+        "Install and configure MongoDB Community Edition",
+        "Migrate data from DocumentDB to MongoDB",
+        "Update backend connection strings",
+        "Decommission DocumentDB cluster"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "Open Source"
+      ]
+    },
+    {
+      "title": "Switch to Spot Instances or Azure/GCP Preemptible VMs for Backend",
+      "service": "EC2",
+      "current_cost": 2200,
+      "potential_savings": 400,
+      "recommendation_type": "spot_instances",
+      "description": "Run the backend Node.js server on AWS Spot Instances or equivalent preemptible VMs on Azure/GCP to reduce compute costs by up to 70%.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Create an AMI of the current backend server",
+        "Launch a Spot Instance or preemptible VM with the same configuration",
+        "Automate replacement of interrupted instances",
+        "Update DNS or load balancer to point to the new instance",
+        "Monitor for interruptions and adjust as needed"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Right-Size EBS Volumes to Minimum Required Storage",
+      "service": "EBS",
+      "current_cost": 112,
+      "potential_savings": 40,
+      "recommendation_type": "right_sizing",
+      "description": "Review and reduce EBS volume sizes to only what is necessary for the application, especially for frontend and backend servers, to avoid over-provisioning.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Analyze current disk usage on each EC2 instance",
+        "Create snapshots of existing volumes",
+        "Provision smaller EBS volumes as needed",
+        "Attach new volumes and migrate data",
+        "Delete old, oversized volumes"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Consolidate Load Balancer Usage or Use Cloud Provider Free Tier",
+      "service": "Elastic Load Balancing",
+      "current_cost": 52,
+      "potential_savings": 30,
+      "recommendation_type": "free_tier",
+      "description": "Evaluate if a single load balancer is needed after serverless/static migration, or use free load balancing options on Azure/GCP for small workloads.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Assess if load balancer is still required after architecture changes",
+        "If not, remove the load balancer and update DNS",
+        "If still needed, migrate to a free or lower-cost load balancing tier on Azure/GCP",
+        "Test application routing and failover",
+        "Monitor traffic to ensure stability"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Move DNS to Cloudflare Free Tier",
+      "service": "Route 53",
+      "current_cost": 40,
+      "potential_savings": 30,
+      "recommendation_type": "alternative_provider",
+      "description": "Migrate DNS management from Route 53 to Cloudflare's free DNS service to eliminate hosted zone and query charges.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Create a Cloudflare account and add your domain",
+        "Update DNS records in Cloudflare to match Route 53",
+        "Change domain registrar nameservers to Cloudflare",
+        "Verify DNS propagation and application availability",
+        "Delete Route 53 hosted zone"
+      ],
+      "cloud_providers": [
+        "Cloudflare"
+      ]
+    },
+    {
+      "title": "Reduce CloudWatch Custom Metrics and Log Retention",
+      "service": "CloudWatch",
+      "current_cost": 38,
+      "potential_savings": 20,
+      "recommendation_type": "optimization",
+      "description": "Limit custom metrics to only critical ones and reduce log retention periods to lower CloudWatch charges.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Review all custom metrics and remove non-essential ones",
+        "Set log retention policies to 7-14 days for non-critical logs",
+        "Delete old logs and metrics",
+        "Monitor impact on observability",
+        "Adjust as needed based on operational needs"
+      ],
+      "cloud_providers": [
+        "AWS"
+      ]
+    },
+    {
+      "title": "Enable S3 Intelligent-Tiering for Analytics Data",
+      "service": "S3",
+      "current_cost": 13,
+      "potential_savings": 5,
+      "recommendation_type": "cost_effective_storage",
+      "description": "Switch S3 bucket to Intelligent-Tiering to automatically move infrequently accessed analytics data to lower-cost storage classes.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Enable Intelligent-Tiering on the S3 bucket",
+        "Set lifecycle policies for older data",
+        "Monitor storage class transitions",
+        "Review cost savings after one month",
+        "Adjust policies as needed"
+      ],
+      "cloud_providers": [
+        "AWS"
+      ]
+    }
+  ],
+  "summary": {
+    "total_potential_savings": 2725,
+    "savings_percentage": 84.47,
+    "recommendations_count": 9,
+    "high_impact_recommendations": 4,
+    "estimated_achievable_savings": 1525,
+    "projected_monthly_cost": 1701,
+    "projected_within_budget": true
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "project_name": "Online Learning Platform",
+  "generated_at": "2026-12-17T14:57:42+00:00",
+  "llm_model": "gpt-4.1",
+  "analysis": {
+    "billing_months": [
+      "2026-11"
+    ],
+    "total_monthly_cost": 97450,
+    "budget": 120000,
+    "budget_variance": -22550,
+    "budget_utilization_pct": 81.21,
+    "service_costs": {
+      "Compute Engine": 25000,
+      "Cloud Storage": 19800,
+      "Cloud SQL": 12000,
+      "Cloud CDN": 9000,
+      "Persistent Disk": 6750,
+      "Network Egress": 6000,
+      "Memorystore": 4200,
+      "Cloud Load Balancing": 3600,
+      "Cloud Interconnect": 3000,
+      "Cloud Monitoring": 2250,
+      "Cloud Run": 2100,
+      "Cloud Logging": 1200,
+      "Cloud Armor": 1200,
+      "Cloud Functions": 900,
+      "Secret Manager": 450
+    },
+    "category_costs": {
+      "compute": 27100,
+      "storage": 26550,
+      "networking": 21600,
+      "database": 16200,
+      "monitoring": 3450,
+      "other": 2550
+    },
+    "high_cost_services": {
+      "Compute Engine": 25000
+    },
+    "is_over_budget": false
+  },
+  "recommendations": [
+    {
+      "title": "Switch Compute Engine backend to committed use discounts",
+      "service": "Compute Engine",
+      "current_cost": 25000,
+      "potential_savings": 7500,
+      "recommendation_type": "reserved_instances",
+      "description": "Purchase a 1-year committed use contract for the e2-standard-8 backend instance on GCP to reduce costs by up to 30% compared to on-demand pricing, with no impact on availability.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Analyze backend-server-01 usage patterns to confirm steady-state usage",
+        "Purchase a 1-year committed use contract for e2-standard-8 on GCP",
+        "Apply the commitment to backend-server-01",
+        "Monitor billing to ensure discount is applied",
+        "Review usage quarterly to adjust commitments if needed"
+      ],
+      "cloud_providers": [
+        "GCP"
+      ]
+    },
+    {
+      "title": "Migrate video storage to AWS S3 Infrequent Access or Azure Blob Cool Tier",
+      "service": "Cloud Storage",
+      "current_cost": 19800,
+      "potential_savings": 5000,
+      "recommendation_type": "cost_effective_storage",
+      "description": "Move older or less-accessed course videos to AWS S3 Infrequent Access or Azure Blob Cool Tier, which offer lower storage costs for infrequently accessed data, reducing monthly storage spend.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Identify course videos not accessed in the last 30 days",
+        "Set up AWS S3 or Azure Blob storage with lifecycle policies",
+        "Migrate infrequently accessed videos to the new tier",
+        "Update application logic or CDN origin to point to new storage",
+        "Monitor access patterns and adjust lifecycle rules"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure"
+      ]
+    },
+    {
+      "title": "Right-size Compute Engine frontend to e2-standard-2 or use Cloud Run",
+      "service": "Compute Engine",
+      "current_cost": 25000,
+      "potential_savings": 5000,
+      "recommendation_type": "right_sizing",
+      "description": "Analyze frontend-server-01 utilization and downsize to e2-standard-2 if underutilized, or migrate to Cloud Run for auto-scaling and pay-per-use, reducing overprovisioning costs.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Review CPU and memory utilization of frontend-server-01",
+        "Test performance on e2-standard-2 or Cloud Run",
+        "Migrate workload and validate performance under peak load",
+        "Decommission e2-standard-4 instance",
+        "Monitor for performance regressions"
+      ],
+      "cloud_providers": [
+        "GCP"
+      ]
+    },
+    {
+      "title": "Replace Cloud Monitoring and Logging with open-source Prometheus and Grafana stack",
+      "service": "Cloud Monitoring",
+      "current_cost": 2250,
+      "potential_savings": 1800,
+      "recommendation_type": "open_source",
+      "description": "Deploy Prometheus and Grafana for metrics and Loki for logging on a small VM or Kubernetes cluster, eliminating most managed monitoring and logging costs while retaining observability.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Provision a VM or Kubernetes cluster for monitoring stack",
+        "Deploy Prometheus, Grafana, and Loki",
+        "Configure exporters and log shippers for all services",
+        "Migrate dashboards and alerts from Cloud Monitoring",
+        "Disable or reduce Cloud Monitoring and Logging ingestion"
+      ],
+      "cloud_providers": [
+        "Open Source",
+        "GCP",
+        "AWS",
+        "Azure"
+      ]
+    },
+    {
+      "title": "Move Redis cache to AWS ElastiCache or Azure Cache for Redis spot/low-priority instances",
+      "service": "Memorystore",
+      "current_cost": 4200,
+      "potential_savings": 1200,
+      "recommendation_type": "alternative_provider",
+      "description": "Migrate Redis cache to AWS ElastiCache or Azure Cache for Redis using spot or low-priority instances, which offer significant discounts for non-critical cache workloads.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Evaluate cache workload for tolerance to spot interruptions",
+        "Set up ElastiCache or Azure Cache with spot/low-priority pricing",
+        "Migrate data and update application endpoints",
+        "Test failover and recovery scenarios",
+        "Monitor cache hit/miss and performance"
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure"
+      ]
+    },
+    {
+      "title": "Enable Cloud SQL automatic storage increase and review instance sizing",
+      "service": "Cloud SQL",
+      "current_cost": 12000,
+      "potential_savings": 1000,
+      "recommendation_type": "right_sizing",
+      "description": "Enable Cloud SQL's automatic storage increase and review instance sizing to avoid overprovisioning and reduce costs by matching resources to actual usage.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Review current CPU, memory, and storage utilization",
+        "Enable automatic storage increase in Cloud SQL settings",
+        "Downsize instance if utilization is consistently low",
+        "Monitor performance and adjust as needed",
+        "Schedule regular reviews of resource allocation"
+      ],
+      "cloud_providers": [
+        "GCP"
+      ]
+    },
+    {
+      "title": "Reduce Persistent Disk SSD allocation for PostgreSQL",
+      "service": "Persistent Disk",
+      "current_cost": 6750,
+      "potential_savings": 800,
+      "recommendation_type": "right_sizing",
+      "description": "Analyze actual IOPS and throughput needs for db-disk-01 and reduce SSD allocation if overprovisioned, or switch part of the storage to standard disks for cost savings.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Analyze disk IOPS and throughput metrics",
+        "Determine minimum SSD size needed for performance",
+        "Resize SSD disk or migrate part of data to standard disk",
+        "Test database performance after changes",
+        "Monitor ongoing disk usage"
+      ],
+      "cloud_providers": [
+        "GCP"
+      ]
+    },
+    {
+      "title": "Optimize CDN configuration and evaluate Cloudflare CDN",
+      "service": "Cloud CDN",
+      "current_cost": 9000,
+      "potential_savings": 700,
+      "recommendation_type": "alternative_provider",
+      "description": "Tune cache TTLs and rules to maximize cache hit ratio, and consider migrating to Cloudflare CDN for potentially lower egress rates and advanced caching features.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Review current CDN cache hit/miss statistics",
+        "Adjust cache TTLs and rules for static/video content",
+        "Benchmark Cloudflare CDN pricing and performance",
+        "Pilot migration of some traffic to Cloudflare",
+        "Monitor egress and cache efficiency"
+      ],
+      "cloud_providers": [
+        "GCP",
+        "Cloudflare"
+      ]
+    },
+    {
+      "title": "Consolidate Cloud Functions and migrate to Cloud Run where possible",
+      "service": "Cloud Functions",
+      "current_cost": 900,
+      "potential_savings": 400,
+      "recommendation_type": "serverless",
+      "description": "Combine related Cloud Functions into fewer, larger Cloud Run services to reduce per-invocation costs and improve resource utilization.",
+      "implementation_effort": "medium",
+      "risk_level": "low",
+      "steps": [
+        "Identify Cloud Functions with similar triggers or logic",
+        "Refactor code to run as Cloud Run services",
+        "Deploy and test new Cloud Run endpoints",
+        "Update event sources to target Cloud Run",
+        "Monitor invocation and cost metrics"
+      ],
+      "cloud_providers": [
+        "GCP"
+      ]
+    }
+  ],
+  "summary": {
+    "total_potential_savings": 23400,
+    "savings_percentage": 24.01,
+    "recommendations_count": 9,
+    "high_impact_recommendations": 0,
+    "estimated_achievable_savings": 18400,
+    "projected_monthly_cost": 79050,
+    "projected_within_budget": true
+  }
+}

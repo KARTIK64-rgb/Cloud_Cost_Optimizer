@@ -1,0 +1,4 @@
+We are launching an online learning platform for about 25,000 students a month.
+The frontend is Next.js, the backend is a Python FastAPI service, PostgreSQL stores courses and progress, Redis caches sessions, and course videos are kept in object storage and served through a CDN.
+Everything runs on Google Cloud. Our monthly budget is 1.2 lakh rupees.
+We need high availability during exam weeks, data security for student records, and cost efficiency.
